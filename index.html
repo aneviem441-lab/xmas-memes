@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official contract addresses and market pages for five Christmas-themed memecoins on Solana, created on pump.fun.">
+  <title>Christmas Memes on Solana</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #101828;
+      --card: rgba(16, 28, 46, 0.86);
+      --line: rgba(212, 175, 55, 0.28);
+      --gold: #e6c35c;
+      --gold-2: #f3e0a6;
+      --red: #c43b4a;
+      --ice: #d7e7ff;
+      --muted: #9fb0c8;
+      --ok: #8fd19e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(196, 59, 74, 0.18), transparent 55%),
+        radial-gradient(800px 500px at 100% 10%, rgba(230, 195, 92, 0.12), transparent 45%),
+        linear-gradient(180deg, #0b1424 0%, var(--bg) 40%, #08101c 100%);
+      color: var(--ice);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .snow, .snow::before, .snow::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+        radial-gradient(2px 2px at 28% 72%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 44% 32%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 63% 12%, rgba(255,255,255,.65) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 81% 54%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 8% 88%, rgba(255,255,255,.55) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 91% 91%, rgba(255,255,255,.7) 50%, transparent 51%);
+      animation: fall 22s linear infinite;
+      z-index: 0;
+    }
+    .snow::before { animation-duration: 34s; opacity: .7; transform: translateY(-40px); }
+    .snow::after { animation-duration: 48s; opacity: .5; transform: translateX(30px); }
+    @keyframes fall {
+      from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      to { background-position: 20px 800px, -30px 700px, 15px 900px, -10px 750px, 25px 850px, -20px 650px, 10px 800px; }
+    }
+    header, main, footer { position: relative; z-index: 1; }
+    header {
+      text-align: center;
+      padding: 3.2rem 1.25rem 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .35rem .8rem;
+      margin-bottom: 1rem;
+      background: rgba(230, 195, 92, 0.08);
+    }
+    h1 {
+      font-weight: 700;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.15;
+      color: #fffaf0;
+      text-shadow: 0 0 24px rgba(230, 195, 92, 0.25);
+    }
+    .lede {
+      max-width: 40rem;
+      margin: 1rem auto 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .socials {
+      margin-top: 1.15rem;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: .95rem;
+    }
+    .socials a { color: var(--gold-2); }
+    main {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      padding: 1.2rem 1.2rem 1.25rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,.28);
+      backdrop-filter: blur(8px);
+    }
+    .card-top {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #0a1320;
+      flex: none;
+    }
+    h2 {
+      font-size: 1.28rem;
+      color: #fffaf0;
+    }
+    .ticker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--gold);
+      font-size: .95rem;
+      letter-spacing: .04em;
+    }
+    .desc {
+      margin: .75rem 0 .9rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .mint-row {
+      display: flex;
+      gap: .5rem;
+      align-items: stretch;
+      margin-bottom: .95rem;
+    }
+    .mint {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .7rem;
+      word-break: break-all;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid rgba(159, 176, 200, 0.18);
+      border-radius: .6rem;
+      padding: .55rem .65rem;
+      color: #c9d7ea;
+    }
+    button.copy {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      border: 1px solid var(--line);
+      background: rgba(230, 195, 92, 0.12);
+      color: var(--gold-2);
+      border-radius: .6rem;
+      padding: 0 .8rem;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 4.4rem;
+    }
+    button.copy:hover { background: rgba(230, 195, 92, 0.22); }
+    button.copy.done { color: var(--ok); border-color: rgba(143, 209, 158, .4); }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+    .links a {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: .82rem;
+      text-decoration: none;
+      color: #fffaf0;
+      border-radius: 999px;
+      padding: .38rem .72rem;
+      border: 1px solid rgba(215, 231, 255, 0.16);
+      background: rgba(255,255,255,0.04);
+    }
+    .links a.buy {
+      background: linear-gradient(180deg, #d24a57, var(--red));
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .links a:hover { border-color: var(--gold); color: var(--gold-2); }
+    .links a.buy:hover { color: #fffaf0; filter: brightness(1.08); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: .85rem;
+      padding: 0 1.25rem 2.5rem;
+    }
+    footer a { color: var(--gold-2); }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header>
+    <div class="badge">Official contracts</div>
+    <h1>Christmas Memes on Solana</h1>
+    <p class="lede">Five Christmas-themed memecoins on Solana, launched on pump.fun. This page lists the official names, tickers, mint addresses, and public market pages.</p>
+    <p class="socials">Updates on X: <a href="https://x.com/JHerak26523">@JHerak26523</a></p>
+  </header>
+  <main>
+    <article class="card" id="snowbull">
+      <div class="card-top">
+        <img class="logo" src="img/snowbull.jpg" alt="Snow Bull logo" width="72" height="72">
+        <div>
+          <h2>Snow Bull</h2>
+          <div class="ticker">$SNOWBULL</div>
+        </div>
+      </div>
+      <p class="desc">Winter is here and the bull is made of snow. Cold market, hot chart.</p>
+      <div class="mint-row">
+        <code class="mint" id="mint-snowbull">6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump</code>
+        <button class="copy" type="button" data-copy="6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Copy</button>
+      </div>
+      <nav class="links">
+        <a class="buy" href="https://pump.fun/coin/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Buy on pump.fun</a>
+        <a href="https://dexscreener.com/solana/51ppyeava2isv1x94v8vfy8swg95vzutxsubfsohggq">DexScreener</a>
+        <a href="https://solscan.io/token/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Solscan</a>
+        <a href="https://www.geckoterminal.com/solana/tokens/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">GeckoTerminal</a>
+      </nav>
+    </article>
+
+    <article class="card" id="richsnow">
+      <div class="card-top">
+        <img class="logo" src="img/richsnow.jpg" alt="Rich Snowman logo" width="72" height="72">
+        <div>
+          <h2>Rich Snowman</h2>
+          <div class="ticker">$RICHSNOW</div>
+        </div>
+      </div>
+      <p class="desc">Gold chain, bag of coins, zero melting. The richest snowman on Solana.</p>
+      <div class="mint-row">
+        <code class="mint" id="mint-richsnow">7pytPrZ365WKSyejjhXK2XN9BCMMQ6eu9BdEk4m3pump</code>
+        <button class="copy" type="button" data-copy="7pytPrZ365WKSyejjhXK2XN9BCMMQ6eu9BdEk4m3pump">Copy</button>
+      </div>
+      <nav class="links">
+        <a class="buy" href="https://pump.fun/coin/7pytPrZ365WKSyejjhXK2XN9BCMMQ6eu9BdEk4m3pump">Buy on pump.fun</a>
+        <a href="https://dexscreener.com/solana/8piud8hffdzfixpyoc6nbvj2kvshz3o7svjymmkvk7sk">DexScreener</a>
+        <a href="https://solscan.io/token/7pytPrZ365WKSyejjhXK2XN9BCMMQ6eu9BdEk4m3pump">Solscan</a>
+        <a href="https://www.geckoterminal.com/solana/tokens/7pytPrZ365WKSyejjhXK2XN9BCMMQ6eu9BdEk4m3pump">GeckoTerminal</a>
+      </nav>
+    </article>
+
+    <article class="card" id="candyelf">
+      <div class="card-top">
+        <img class="logo" src="img/candyelf.jpg" alt="Candy Cane Elf logo" width="72" height="72">
+        <div>
+          <h2>Candy Cane Elf</h2>
+          <div class="ticker">$CANDYELF</div>
+        </div>
+      </div>
+      <p class="desc">An angry elf surfing a golden candy cane straight up the chart. Santa did not approve.</p>
+      <div class="mint-row">
+        <code class="mint" id="mint-candyelf">BBnCpvHcrZuA7UYXH47rL8FKMpAF8CCnu2GpWUnGpump</code>
+        <button class="copy" type="button" data-copy="BBnCpvHcrZuA7UYXH47rL8FKMpAF8CCnu2GpWUnGpump">Copy</button>
+      </div>
+      <nav class="links">
+        <a class="buy" href="https://pump.fun/coin/BBnCpvHcrZuA7UYXH47rL8FKMpAF8CCnu2GpWUnGpump">Buy on pump.fun</a>
+        <a href="https://dexscreener.com/solana/comb9ran3csxnjenznnwkzmgiqfhqxzke6uz4fsakso9">DexScreener</a>
+        <a href="https://solscan.io/token/BBnCpvHcrZuA7UYXH47rL8FKMpAF8CCnu2GpWUnGpump">Solscan</a>
+        <a href="https://www.geckoterminal.com/solana/tokens/BBnCpvHcrZuA7UYXH47rL8FKMpAF8CCnu2GpWUnGpump">GeckoTerminal</a>
+      </nav>
+    </article>
+
+    <article class="card" id="xshiba">
+      <div class="card-top">
+        <img class="logo" src="img/xshiba.jpg" alt="Xmas Shiba logo" width="72" height="72">
+        <div>
+          <h2>Xmas Shiba</h2>
+          <div class="ticker">$XSHIBA</div>
+        </div>
+      </div>
+      <p class="desc">Wrapped in Christmas lights, sitting on presents. The holiday doge of Solana.</p>
+      <div class="mint-row">
+        <code class="mint" id="mint-xshiba">73g3Mt5gkpGaJohX5fV7W8RTw5XRzLqfPrB46Ke7pump</code>
+        <button class="copy" type="button" data-copy="73g3Mt5gkpGaJohX5fV7W8RTw5XRzLqfPrB46Ke7pump">Copy</button>
+      </div>
+      <nav class="links">
+        <a class="buy" href="https://pump.fun/coin/73g3Mt5gkpGaJohX5fV7W8RTw5XRzLqfPrB46Ke7pump">Buy on pump.fun</a>
+        <a href="https://dexscreener.com/solana/jytvbixvpjwaeymalwpjrtak5ser6dkyot1ajgbd4e7">DexScreener</a>
+        <a href="https://solscan.io/token/73g3Mt5gkpGaJohX5fV7W8RTw5XRzLqfPrB46Ke7pump">Solscan</a>
+        <a href="https://www.geckoterminal.com/solana/tokens/73g3Mt5gkpGaJohX5fV7W8RTw5XRzLqfPrB46Ke7pump">GeckoTerminal</a>
+      </nav>
+    </article>
+
+    <article class="card" id="polarpump">
+      <div class="card-top">
+        <img class="logo" src="img/polarpump.jpg" alt="Polar Pump logo" width="72" height="72">
+        <div>
+          <h2>Polar Pump</h2>
+          <div class="ticker">$POLARPUMP</div>
+        </div>
+      </div>
+      <p class="desc">A polar bear in a hoodie lifting snowflakes. Winter bulking season for your bags.</p>
+      <div class="mint-row">
+        <code class="mint" id="mint-polarpump">7j5yizXPbiUfUJAwCPJHPMZWBKEs9ktwJzYinwNUpump</code>
+        <button class="copy" type="button" data-copy="7j5yizXPbiUfUJAwCPJHPMZWBKEs9ktwJzYinwNUpump">Copy</button>
+      </div>
+      <nav class="links">
+        <a class="buy" href="https://pump.fun/coin/7j5yizXPbiUfUJAwCPJHPMZWBKEs9ktwJzYinwNUpump">Buy on pump.fun</a>
+        <a href="https://dexscreener.com/solana/cmcvkzkxk9vf8qnveetvowklymdmw2atkiwjqufarak5">DexScreener</a>
+        <a href="https://solscan.io/token/7j5yizXPbiUfUJAwCPJHPMZWBKEs9ktwJzYinwNUpump">Solscan</a>
+        <a href="https://www.geckoterminal.com/solana/tokens/7j5yizXPbiUfUJAwCPJHPMZWBKEs9ktwJzYinwNUpump">GeckoTerminal</a>
+      </nav>
+    </article>
+  </main>
+  <footer>
+    <p>DYOR, not financial advice.</p>
+    <p>Official page: <a href="https://aneviem441-lab.github.io/xmas-memes/">aneviem441-lab.github.io/xmas-memes</a></p>
+  </footer>
+  <script>
+    document.querySelectorAll("button.copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy") || "";
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          btn.classList.add("done");
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove("done");
+          }, 1400);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt("Copy mint address:", text);
+          });
+        } else {
+          window.prompt("Copy mint address:", text);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

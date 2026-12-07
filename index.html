@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official contract addresses and market pages for five Christmas-themed memecoins on Solana, created on pump.fun.">
+  <meta name="description" content="Snow Bull ($SNOWBULL), a Christmas memecoin on Solana launched on pump.fun. Official CA 6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump, live chart and how to buy.">
   <link rel="canonical" href="https://aneviem441-lab.github.io/xmas-memes/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aneviem441-lab.github.io/xmas-memes/">
-  <meta property="og:title" content="Christmas Memes on Solana">
-  <meta property="og:description" content="Official mint addresses for $SNOWBULL, $RICHSNOW, $CANDYELF, $XSHIBA and $POLARPUMP on pump.fun. Live market cap and 24h volume.">
-  <meta property="og:image" content="https://aneviem441-lab.github.io/xmas-memes/img/og.png">
+  <meta property="og:title" content="Snow Bull ($SNOWBULL) on Solana">
+  <meta property="og:description" content="Bears hibernate. Snow bulls don\'t. Official CA, live chart and how to buy $SNOWBULL on pump.fun.">
+  <meta property="og:image" content="https://aneviem441-lab.github.io/xmas-memes/img/og-snowbull.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@JHerak26523">
-  <meta name="twitter:title" content="Christmas Memes on Solana">
-  <meta name="twitter:description" content="Official mint addresses for five Christmas memecoins on pump.fun. Live market cap and 24h volume.">
-  <meta name="twitter:image" content="https://aneviem441-lab.github.io/xmas-memes/img/og.png">
+  <meta name="twitter:title" content="Snow Bull ($SNOWBULL) on Solana">
+  <meta name="twitter:description" content="Bears hibernate. Snow bulls don\'t. Official CA, live chart and how to buy $SNOWBULL on pump.fun.">
+  <meta name="twitter:image" content="https://aneviem441-lab.github.io/xmas-memes/img/og-snowbull.png">
   <link rel="icon" href="img/snowbull.jpg">
-  <title>Christmas Memes on Solana</title>
+  <title>Snow Bull ($SNOWBULL) on Solana · pump.fun</title>
   <style>
     :root {
       --bg: #070b14;
@@ -230,45 +230,85 @@
     .note ul { padding-left:1.1rem; } .note li { margin:.2rem 0; }
     .note a { color: var(--gold-2); }
     .updated { text-align:center; font-family:system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin:-1.8rem 0 2rem; position:relative; z-index:1; }
+    .hero { text-align:left; padding: 3rem 1.25rem 1.5rem; width:min(1120px,100%); margin:0 auto; }
+    .hero-grid { display:grid; grid-template-columns: 260px 1fr; gap: 2.2rem; align-items:center; }
+    .hero-logo { width:260px; height:260px; border-radius:2rem; object-fit:cover; border:2px solid var(--gold); box-shadow: 0 0 60px rgba(124,77,255,.35), 0 20px 50px rgba(0,0,0,.4); }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+    .hero-ticker { display:block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--gold); font-size: .45em; letter-spacing:.05em; }
+    .hero .lede { margin: .8rem 0 1.1rem; max-width: 36rem; }
+    .hero .socials { justify-content:flex-start; }
+    .hero .mint { font-size: .82rem; }
+    .stats.big { font-size: 1.05rem; margin: 0 0 1rem; max-width: 34rem; }
+    .stats.big b { font-size: 1.25rem; }
+    .hero-links .buy { font-size: 1rem !important; padding: .65rem 1.2rem !important; }
+    .section-title { width:min(1120px,calc(100% - 2rem)); margin: 0 auto .9rem; color:#fffaf0; font-size:1.4rem; position:relative; z-index:1; }
+    .section-title.more { margin-top: .5rem; }
+    .chart-wrap, .howto { position:relative; z-index:1; margin-bottom: 2.2rem; }
+    .chart { width:min(1120px,calc(100% - 2rem)); margin:0 auto; border:1px solid var(--line); border-radius:1.15rem; overflow:hidden; background:#0a1320; }
+    .chart iframe { display:block; width:100%; height:480px; border:0; }
+    .howto .section-title { margin-bottom:.6rem; }
+    .steps { width:min(1120px,calc(100% - 2rem)); margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.8rem; list-style:none; counter-reset: st; font-family:system-ui,-apple-system,Segoe UI,sans-serif; font-size:.9rem; color:var(--muted); }
+    .steps li { counter-increment: st; background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1rem 1.1rem; word-break: break-word; }
+    .steps li::before { content: counter(st); display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--red); color:#fff; font-weight:700; margin-bottom:.5rem; }
+    .steps b { display:block; color:#fffaf0; }
+    .steps code { font-size:.75rem; color:#c9d7ea; }
+    @media (max-width: 720px) {
+      .hero { text-align:center; }
+      .hero-grid { grid-template-columns: 1fr; justify-items:center; gap:1.2rem; }
+      .hero-logo { width:190px; height:190px; }
+      .hero .socials, .hero-links { justify-content:center; }
+      .hero .lede { margin-left:auto; margin-right:auto; }
+      .chart iframe { height: 420px; }
+    }
   </style>
 </head>
 <body>
   <div class="snow" aria-hidden="true"></div>
-  <header>
-    <div class="badge">Official contracts</div>
-    <h1>Christmas Memes on Solana</h1>
-    <p class="lede">Five Christmas-themed memecoins on Solana, launched on pump.fun. This page lists the official names, tickers, mint addresses, and public market pages.</p>
-    <p class="socials">
-      <a href="https://x.com/JHerak26523">X @JHerak26523</a>
-      <a href="https://t.me/xmasmemessol">Telegram @xmasmemessol</a>
-    </p>
-  </header>
-  <main>
-    <article class="card" id="snowbull">
-      <div class="card-top">
-        <img class="logo" src="img/snowbull.jpg" alt="Snow Bull logo" width="72" height="72">
-        <div>
-          <h2>Snow Bull</h2>
-          <div class="ticker">$SNOWBULL</div>
+  <header class="hero" id="snowbull">
+    <div class="hero-grid">
+      <img class="hero-logo" src="img/snowbull.jpg" alt="Snow Bull logo" width="260" height="260">
+      <div class="hero-body">
+        <div class="badge">Live on pump.fun · Solana</div>
+        <h1>Snow Bull <span class="hero-ticker">$SNOWBULL</span></h1>
+        <p class="lede">Winter is here and the bull is made of snow. Bears hibernate. Snow bulls don't. Cold market, hot chart.</p>
+        <div class="stats big" data-mint="6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump"><div><span>Market cap</span><b class="mc">…</b></div><div><span>24h volume</span><b class="vol">…</b></div><div><span>24h</span><b class="chg">…</b></div></div>
+        <div class="mint-row">
+          <code class="mint" id="mint-snowbull">6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump</code>
+          <button class="copy" type="button" data-copy="6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Copy CA</button>
         </div>
+        <nav class="links hero-links">
+          <a class="buy" href="https://pump.fun/coin/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Buy $SNOWBULL on pump.fun</a>
+          <a href="https://dexscreener.com/solana/51pPYeAva2isv1X94v8VFy8sWg95vZuTxsuBFsohGgQ">DexScreener</a>
+          <a href="https://solscan.io/token/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Solscan</a>
+          <a href="https://www.geckoterminal.com/solana/tokens/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">GeckoTerminal</a>
+        </nav>
+        <p class="socials">
+          <a href="https://x.com/JHerak26523">Follow on X @JHerak26523</a>
+          <a href="https://t.me/xmasmemessol">Join Telegram</a>
+          <a class="share" href="https://x.com/intent/post?text=%E2%9D%84%EF%B8%8F%F0%9F%90%82%20%24SNOWBULL%3A%20the%20bull%20is%20made%20of%20snow.%20Cold%20market%2C%20hot%20chart.%0ACA%3A%206kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump%0Ahttps%3A//aneviem441-lab.github.io/xmas-memes/" target="_blank" rel="noopener">Share on X</a>
+          <a class="share" href="https://t.me/share/url?url=https%3A//aneviem441-lab.github.io/xmas-memes/&text=%24SNOWBULL%20CA%3A%206kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump" target="_blank" rel="noopener">Share on Telegram</a>
+        </p>
       </div>
-      <p class="desc">Winter is here and the bull is made of snow. Cold market, hot chart.</p>
-      <div class="stats" data-mint="6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump"><div><span>Market cap</span><b class="mc">…</b></div><div><span>24h volume</span><b class="vol">…</b></div><div><span>24h</span><b class="chg">…</b></div></div>
-      <div class="mint-row">
-        <code class="mint" id="mint-snowbull">6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump</code>
-        <button class="copy" type="button" data-copy="6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Copy</button>
-      </div>
-      <nav class="links">
-        <a class="buy" href="https://pump.fun/coin/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Buy on pump.fun</a>
-        <a href="https://dexscreener.com/solana/51ppyeava2isv1x94v8vfy8swg95vzutxsubfsohggq">DexScreener</a>
-        <a href="https://solscan.io/token/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">Solscan</a>
-        <a href="https://www.geckoterminal.com/solana/tokens/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump">GeckoTerminal</a>
-        <a class="share" href="https://x.com/intent/post?text=%24SNOWBULL%20on%20Solana%2C%20launched%20on%20pump.fun%0ACA%3A%206kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump%0Ahttps%3A//aneviem441-lab.github.io/xmas-memes/%23snowbull" target="_blank" rel="noopener">Share on X</a>
-        <a class="share" href="https://t.me/share/url?url=https%3A//aneviem441-lab.github.io/xmas-memes/%23snowbull&text=%24SNOWBULL%20CA%3A%206kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump" target="_blank" rel="noopener">Share on Telegram</a>
-        <a href="https://t.me/xmasmemessol">Telegram</a>
-      </nav>
-    </article>
+    </div>
+  </header>
 
+  <section class="chart-wrap">
+    <h2 class="section-title">Live chart</h2>
+    <div class="chart"><iframe title="SNOWBULL chart on DexScreener" loading="lazy" src="https://dexscreener.com/solana/51pPYeAva2isv1X94v8VFy8sWg95vZuTxsuBFsohGgQ?embed=1&amp;theme=dark&amp;trades=0&amp;info=0"></iframe></div>
+  </section>
+
+  <section class="howto">
+    <h2 class="section-title">How to buy $SNOWBULL</h2>
+    <ol class="steps">
+      <li><b>Get a Solana wallet.</b> Phantom or Solflare, on mobile or as a browser extension.</li>
+      <li><b>Add SOL.</b> Buy SOL in the wallet or send it from an exchange.</li>
+      <li><b>Open pump.fun.</b> Use the button above or paste the CA: <code>6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump</code>. Check that the CA matches before you swap.</li>
+      <li><b>Swap SOL for $SNOWBULL.</b> Start small. It is a memecoin.</li>
+    </ol>
+  </section>
+
+  <h2 class="section-title more">More Christmas memes</h2>
+  <main>
     <article class="card" id="richsnow">
       <div class="card-top">
         <img class="logo" src="img/richsnow.jpg" alt="Rich Snowman logo" width="72" height="72">
@@ -383,7 +423,7 @@
     <p>Contact: <a href="mailto:nm.jozefherak1@gmail.com">nm.jozefherak1@gmail.com</a></p>
     <p>Telegram: <a href="https://t.me/xmasmemessol">t.me/xmasmemessol</a> · X: <a href="https://x.com/JHerak26523">@JHerak26523</a></p>
     <p>DYOR, not financial advice.</p>
-    <p>Official page: <a href="https://aneviem441-lab.github.io/xmas-memes/">aneviem441-lab.github.io/xmas-memes</a></p>
+    <p>Official page for $SNOWBULL and friends: <a href="https://aneviem441-lab.github.io/xmas-memes/">aneviem441-lab.github.io/xmas-memes</a></p>
   </footer>
   <script>
     document.querySelectorAll("button.copy").forEach(function (btn) {

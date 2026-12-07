@@ -82,6 +82,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true", help="send a short test message")
     ap.add_argument("--force", action="store_true", help="send even if already sent")
+    ap.add_argument("--check", action="store_true", help="check token and admin rights, write telegram/status.json, send nothing")
     args = ap.parse_args()
 
     cfg = json.load(open(POSTS, encoding="utf-8"))
@@ -89,6 +90,26 @@ def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     if not args.dry_run and not token:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set")
+
+    if args.check:
+        st = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "chat": chat}
+        if not token:
+            st["error"] = "TELEGRAM_BOT_TOKEN secret is missing"
+        else:
+            try:
+                me = api(token, "getMe", {})
+                st["bot"] = "@" + me.get("username", "")
+                try:
+                    mem = api(token, "getChatMember", {"chat_id": chat, "user_id": me["id"]})
+                    st["status_in_chat"] = mem.get("status")
+                    st["can_pin"] = mem.get("can_pin_messages", mem.get("status") == "creator")
+                except SystemExit as e:
+                    st["chat_error"] = str(e).replace(token, "***")
+            except SystemExit as e:
+                st["error"] = str(e).replace(token, "***")
+        json.dump(st, open(os.path.join(HERE, "status.json"), "w"), indent=1)
+        print(json.dumps(st, indent=1))
+        return
 
     if args.test:
         me = api(token, "getMe", {})

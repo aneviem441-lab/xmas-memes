@@ -6,6 +6,9 @@ on:
     # the first one; send.py never posts the same day twice.
     - cron: "7 18 7-25 12 *"
     - cron: "37 19 7-25 12 *"
+  push:
+    branches: [main]
+    paths: ["telegram/check-request.txt"]
   workflow_dispatch:
     inputs:
       mode:
@@ -34,17 +37,20 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           mode="${{ github.event.inputs.mode || 'today' }}"
+          if [ "${{ github.event_name }}" = "push" ]; then mode=check; fi
           case "$mode" in
             test) python3 telegram/send.py --test ;;
             dry)  python3 telegram/send.py --dry-run ;;
+            check) python3 telegram/send.py --check ;;
             *)    python3 telegram/send.py ;;
           esac
       - name: Record sent day
         run: |
-          if [ -n "$(git status --porcelain telegram/sent.json)" ]; then
+          if [ -n "$(git status --porcelain telegram/sent.json telegram/status.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add telegram/sent.json
-            git commit -m "Telegram: record sent post"
+            git add telegram/sent.json telegram/status.json 2>/dev/null || true
+            git add -A telegram/
+            git commit -m "Telegram: update status"
             git push
           fi

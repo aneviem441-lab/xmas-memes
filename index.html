@@ -482,9 +482,13 @@
             document.getElementById("updated").textContent = "Live data from GeckoTerminal · updated " + new Date().toLocaleTimeString();
           })
           .catch(function () {
+            tries++;
+            if (tries <= 3) { setTimeout(load, 5000 * tries); return; }
             document.getElementById("updated").textContent = "Live data is unavailable right now. Use the DexScreener or GeckoTerminal links.";
-          });
+          })
+          .then(function () { if (document.getElementById("updated").textContent.indexOf("updated") > -1) tries = 0; });
       }
+      var tries = 0;
       load();
       setInterval(load, 60000);
     })();

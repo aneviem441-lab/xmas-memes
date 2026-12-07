@@ -1,0 +1,50 @@
+name: Telegram daily post
+
+on:
+  schedule:
+    # 19:07 Bratislava time (CET = UTC+1). The second run is a backup if GitHub delays
+    # the first one; send.py never posts the same day twice.
+    - cron: "7 18 7-25 12 *"
+    - cron: "37 19 7-25 12 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "today = send today's post, test = send a test message, dry = show only"
+        type: choice
+        options: [today, test, dry]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          mode="${{ github.event.inputs.mode || 'today' }}"
+          case "$mode" in
+            test) python3 telegram/send.py --test ;;
+            dry)  python3 telegram/send.py --dry-run ;;
+            *)    python3 telegram/send.py ;;
+          esac
+      - name: Record sent day
+        run: |
+          if [ -n "$(git status --porcelain telegram/sent.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add telegram/sent.json
+            git commit -m "Telegram: record sent post"
+            git push
+          fi

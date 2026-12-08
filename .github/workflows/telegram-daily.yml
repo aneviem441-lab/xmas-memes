@@ -6,6 +6,8 @@ on:
     # the first one; send.py never posts the same day twice.
     - cron: "7 18 7-25 12 *"
     - cron: "37 19 7-25 12 *"
+    - cron: "17 20 7-25 12 *"
+    - cron: "47 20 7-25 12 *"
   push:
     branches: [main]
     paths: ["telegram/check-request.txt"]

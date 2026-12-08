@@ -120,7 +120,13 @@ def main():
         print("test message sent")
         return
 
-    day = args.date or datetime.datetime.now(ZoneInfo("Europe/Bratislava")).date().isoformat()
+    now_local = datetime.datetime.now(ZoneInfo("Europe/Bratislava"))
+    day = args.date or now_local.date().isoformat()
+    # GitHub can start scheduled runs hours late. Only post in the evening window,
+    # so a delayed run never fires the next day's post in the morning.
+    if not args.date and not args.force and not args.dry_run and not (18 <= now_local.hour <= 23):
+        print(f"outside the 18:00-23:59 posting window ({now_local:%H:%M}), skipping")
+        return
     post = cfg["posts"].get(day)
     if not post:
         print(f"no post scheduled for {day}")

@@ -33,12 +33,12 @@ jobs:
           MAX_MINUTES: ${{ github.event_name == 'push' && '3' || '340' }}
         run: node bot/poll.js
       - name: Record bot status
-        if: always() && github.event_name == 'push'
+        if: always()
         run: |
           if [ -f telegram/bot-status.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -f telegram/bot-status.json
-            git commit -m "Telegram bot: smoke test status" || true
+            git commit -m "Telegram bot: status" || true
             git pull --rebase -q && git push || true
           fi

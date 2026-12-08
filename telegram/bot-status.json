@@ -1,0 +1,9 @@
+{
+ "started_at": "2026-12-08T11:21:06.567Z",
+ "updates": 0,
+ "actions": {},
+ "errors": 0,
+ "last_error": "getMe: 401 Unauthorized",
+ "crashed": true,
+ "saved_at": "2026-12-08T11:21:06.962Z"
+}

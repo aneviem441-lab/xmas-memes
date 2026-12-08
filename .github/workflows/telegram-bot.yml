@@ -1,0 +1,44 @@
+name: Telegram group bot
+
+# Keeps the Snow Bull group bot online: welcomes new members, answers questions,
+# removes spam. Each run long-polls for almost 6 hours; the schedule restarts it.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths: ["bot/**", ".github/workflows/telegram-bot.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # A push only runs a 3-minute smoke test and records the result.
+          MAX_MINUTES: ${{ github.event_name == 'push' && '3' || '340' }}
+        run: node bot/poll.js
+      - name: Record bot status
+        if: always() && github.event_name == 'push'
+        run: |
+          if [ -f telegram/bot-status.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add telegram/bot-status.json
+            git commit -m "Telegram bot: smoke test status" || true
+            git pull --rebase -q && git push || true
+          fi

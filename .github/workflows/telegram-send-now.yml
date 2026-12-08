@@ -25,7 +25,7 @@ jobs:
       - name: Send today's post
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python3 telegram/send.py
+        run: python3 telegram/send.py --force
       - name: Record sent day
         run: |
           if [ -n "$(git status --porcelain telegram/)" ]; then

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pomocník na odpovede · $SNOWBULL</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #0b1220; color: #e8eefa; }
+  main { max-width: 640px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  h1 { font-size: 1.35rem; margin: .2rem 0 .3rem; }
+  p.sub { color: #9fb0c8; margin: 0 0 1.2rem; font-size: .95rem; }
+  h2 { font-size: 1.05rem; margin: 1.6rem 0 .6rem; color: #e6c35c; }
+  textarea { width: 100%; min-height: 90px; border-radius: 12px; border: 1px solid #2a3a55; background: #101a2c; color: #fff; padding: .8rem; font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  button { font: inherit; border: 0; border-radius: 12px; padding: .85rem .7rem; background: #1b2a44; color: #fff; text-align: left; cursor: pointer; font-size: .95rem; }
+  button:active { transform: scale(.98); }
+  button.main { background: #c43b4a; font-weight: 700; text-align: center; width: 100%; margin-top: .6rem; }
+  .out { margin-top: .9rem; background: #101a2c; border: 1px solid #2a3a55; border-radius: 12px; padding: .9rem; display: none; }
+  .out .en { white-space: pre-wrap; font-size: 1rem; }
+  .out .sk { color: #9fb0c8; font-size: .85rem; margin-top: .5rem; }
+  .out .ok { color: #8fd19e; font-weight: 700; margin-bottom: .4rem; }
+  .row { display: flex; gap: .5rem; margin-top: .7rem; }
+  .row button { flex: 1; text-align: center; }
+  a { color: #e6c35c; }
+  .tip { font-size: .85rem; color: #9fb0c8; margin-top: 1.6rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>❄️🐂 Pomocník na odpovede</h1>
+  <p class="sub">Na pump.fun píšu ľudia po anglicky. Tu nemusíš vedieť ani slovo: vlož ich komentár alebo ťukni na tému a anglická odpoveď sa ti sama skopíruje.</p>
+
+  <h2>1. Vlož komentár, ktorý napísali</h2>
+  <textarea id="q" placeholder="Sem vlož anglický komentár z pump.fun…"></textarea>
+  <button class="main" id="go">Navrhni odpoveď a skopíruj ju</button>
+
+  <h2>2. Alebo vyber, na čo sa pýtajú</h2>
+  <div class="grid">
+    <button data-k="ca">📜 Pýta sa na CA (adresu)</button>
+    <button data-k="tg">💬 Pýta sa na Telegram</button>
+    <button data-k="price">📊 Pýta sa na cenu / graf</button>
+    <button data-k="buy">🛒 Ako kúpiť</button>
+    <button data-k="safe">🔍 Je to scam / rug?</button>
+    <button data-k="moon">🚀 Kedy to vyletí / 100x?</button>
+    <button data-k="nice">👍 Pochválil to</button>
+    <button data-k="dev">👨‍💻 Pýta sa na developera</button>
+  </div>
+
+  <h2>3. Promo komentár (max 2 až 3 za deň)</h2>
+  <button class="main" data-k="promo" style="background:#1f6f43">Daj mi promo komentár</button>
+
+  <div class="out" id="out">
+    <div class="ok" id="ok">✅ Skopírované, vlož to na pump.fun</div>
+    <div class="en" id="en"></div>
+    <div class="sk" id="sk"></div>
+    <div class="row"><button id="again">🔄 Iná verzia</button><button id="copy">📋 Kopírovať znova</button></div>
+  </div>
+
+  <p class="tip">Ako na to: na pump.fun pri komentári ťukni na <b>reply</b>, vlož text a odošli.<br>
+  Najlepšie je posielať ľudí do Telegramu. Tam im bot odpovedá po anglicky sám: <a href="https://t.me/xmasmemessol">t.me/xmasmemessol</a></p>
+</main>
+<script>
+const CA = "6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump";
+const SITE = "aneviem441-lab.github.io/xmas-memes";
+const TG = "t.me/xmasmemessol";
+const R = {
+  ca: { sk: "Posielaš mu adresu mince (CA) a upozornenie na falošné kópie.", en: [
+    `CA: ${CA} ❄️🐂 Only trust this one, fakes exist.`,
+    `Here you go 👉 ${CA}\nChart + how to buy: ${SITE}`,
+    `Official CA: ${CA}\nTG: ${TG} 🐂`] },
+  tg: { sk: "Posielaš mu odkaz na Telegram skupinu.", en: [
+    `TG: ${TG} 🐂 Memes, polls and a bot that answers questions.`,
+    `Join the herd: ${TG} ❄️`,
+    `Telegram: ${TG} · X: x.com/JHerak26523`] },
+  price: { sk: "Posielaš mu odkaz na živý graf a cenu.", en: [
+    `Live market cap and chart: ${SITE} 📊`,
+    `Chart is here: ${SITE}. In our TG just type /price 🐂`] },
+  buy: { sk: "Vysvetľuješ, ako kúpiť: peňaženka, SOL, nákup na pump.fun.", en: [
+    `Phantom or Solflare → add SOL → buy right here on pump.fun. Double-check the CA: ${CA}`,
+    `Step by step guide: ${SITE} (scroll to "How to buy") ❄️`] },
+  safe: { sk: "Úprimne mu píšeš, že je to memecoin bez sľubov a všetko si môže overiť sám.", en: [
+    `Fair q. It's a memecoin: no utility, no roadmap, no promises. Check every holder incl. the dev on Solscan yourself. Only spend what you can lose.`,
+    `Dev is here and answers in TG: ${TG}. No fake volume, no bots. DYOR.`] },
+  moon: { sk: "Vtipne mu odpovedáš, že nič nesľubujete.", en: [
+    `No 100x promises here. Just a bull made of snow. More memes = more eyes 🐂`,
+    `Bears hibernate. Snow bulls don't. That's the only promise ❄️`] },
+  nice: { sk: "Ďakuješ a pozývaš ho do Telegramu.", en: [
+    `🐂❄️ Welcome to the herd! TG: ${TG}`,
+    `Thanks fren! Drop a meme in the TG, best one gets reposted on X 🎨 ${TG}`] },
+  dev: { sk: "Píšeš, že developer je v Telegrame a odpovedá tam.", en: [
+    `Dev is right here 👋 Ask anything in the TG: ${TG}`,
+    `I'm the dev 🐂 Easiest to reach me in the TG: ${TG}`] },
+  promo: { sk: "Samostatný promo komentár. Pridaj ho najviac 2 až 3-krát denne, vždy iný.", en: [
+    `❄️🐂 Snow Bull $SNOWBULL. Bears hibernate, snow bulls don't. TG: ${TG}`,
+    `Christmas meme season on Solana 🎄 $SNOWBULL CA: ${CA}`,
+    `Meme contest running in our TG, best snow bull meme gets reposted on X 🎨 ${TG}`,
+    `Cold market, hot chart. The bull is made of snow this winter ❄️ Chart: ${SITE}`,
+    `Santa fired the reindeer. The snow bull pulls the sleigh now 🎅🐂 $SNOWBULL`,
+    `No fake volume, no bots, just memes. $SNOWBULL TG 👉 ${TG}`,
+    `POV: you're a bear and it starts snowing bulls 🐻❄️🐂 $SNOWBULL`,
+    `Dear Santa, all I want is a green candle 🎄🟢 $SNOWBULL`] },
+  help: { sk: "Nevedel som presne určiť otázku, tak posielam všeobecnú odpoveď s CA a Telegramom.", en: [
+    `Snow Bull $SNOWBULL 🐂\nCA: ${CA}\nTG: ${TG}\nAsk anything there, we answer fast ❄️`] },
+};
+function detect(t) {
+  t = t.toLowerCase();
+  if (/\b(ca|contract|address|mint)\b/.test(t)) return "ca";
+  if (/(telegram|\btg\b|socials?|twitter|\bx\b|discord|community)/.test(t)) return "tg";
+  if (/(how (do i|to|can i) (buy|get)|where.*buy|buy\?)/.test(t)) return "buy";
+  if (/(price|chart|market ?cap|mcap|\bmc\b|volume|dex)/.test(t)) return "price";
+  if (/(rug|scam|legit|safe|honeypot|trust|sus)/.test(t)) return "safe";
+  if (/(moon|100x|1000x|lambo|wen|pump it|send it|when.*(up|pump))/.test(t)) return "moon";
+  if (/(dev|team|owner|who made|creator)/.test(t)) return "dev";
+  if (/(nice|cool|love|bullish|lfg|based|art|cute|great|fire|🔥|🚀|gm)/.test(t)) return "nice";
+  return "help";
+}
+let cur = null, last = {};
+function show(k) {
+  const list = R[k].en;
+  let i = Math.floor(Math.random() * list.length);
+  if (list.length > 1 && i === last[k]) i = (i + 1) % list.length;
+  last[k] = i; cur = { k, text: list[i] };
+  document.getElementById("en").textContent = cur.text;
+  document.getElementById("sk").textContent = "Čo to znamená: " + R[k].sk;
+  document.getElementById("out").style.display = "block";
+  copy();
+  document.getElementById("out").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function copy() {
+  const ok = document.getElementById("ok");
+  const done = () => { ok.textContent = "✅ Skopírované, vlož to na pump.fun"; };
+  const fail = () => { ok.textContent = "👇 Podrž prst na texte a skopíruj ho"; };
+  if (navigator.clipboard) navigator.clipboard.writeText(cur.text).then(done, fail); else fail();
+}
+document.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => show(b.dataset.k));
+document.getElementById("go").onclick = () => show(detect(document.getElementById("q").value));
+document.getElementById("again").onclick = () => cur && show(cur.k);
+document.getElementById("copy").onclick = () => cur && copy();
+</script>
+</body>
+</html>

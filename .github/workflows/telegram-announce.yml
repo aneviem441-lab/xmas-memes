@@ -1,0 +1,38 @@
+name: Telegram announcement
+
+# Posts telegram/announce.txt to the group once, right after it is pushed.
+on:
+  push:
+    branches: [main]
+    paths: ["telegram/announce.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, datetime
+          text = open("telegram/announce.txt", encoding="utf-8").read().strip()
+          share = "https://t.me/share/url?url=" + urllib.parse.quote("https://t.me/xmasmemessol") + "&text=" + urllib.parse.quote("Snow Bull ($SNOWBULL) on Solana. Memes, gm and a bull made of snow. Join the herd:")
+          body = {"chat_id": "@xmasmemessol", "text": text, "disable_web_page_preview": True,
+                  "reply_markup": {"inline_keyboard": [[{"text": "📢 Share the group", "url": share}, {"text": "💊 pump.fun", "url": "https://pump.fun/coin/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump"}]]}}
+          req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage", json.dumps(body).encode(), {"content-type": "application/json"})
+          r = json.load(urllib.request.urlopen(req))
+          json.dump({"sent_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "ok": r.get("ok"), "message_id": r.get("result", {}).get("message_id")}, open("telegram/announce-status.json", "w"))
+          print(r.get("ok"))
+          PY
+      - name: Record
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram/announce-status.json && git commit -m "Telegram announcement: status" || true
+          git pull --rebase -q && git push || true

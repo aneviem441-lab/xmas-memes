@@ -1,0 +1,25 @@
+name: Domain switch (auto)
+on:
+  schedule: [{cron: "*/10 * * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: domain-switch}
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Check DNS and merge
+        run: |
+          A=$(curl -s "https://dns.google/resolve?name=xmasmemes.org&type=A" | python3 -c 'import json,sys;print(" ".join(a["data"] for a in json.load(sys.stdin).get("Answer",[])))')
+          echo "A records: $A"
+          case "$A" in *185.199.10*) ;; *) echo "DNS not ready"; exit 0;; esac
+          git config user.name aneviem441-lab; git config user.email aneviem441-lab@users.noreply.github.com
+          git fetch origin domain-xmasmemes
+          git merge --no-edit -X theirs origin/domain-xmasmemes
+          git rm -q .github/workflows/domain-switch.yml
+          echo "switched $(date -u +%FT%TZ) A=$A" > telegram/domain-status.txt
+          git add telegram/domain-status.txt
+          git commit -qm "Switch site to xmasmemes.org (DNS ready)"
+          git push origin HEAD:main

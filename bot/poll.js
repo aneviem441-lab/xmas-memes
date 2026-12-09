@@ -77,6 +77,15 @@ function save(extra) {
     ],
   }).catch((e) => console.log("setMyCommands", e.message));
 
+  // Self-test: can the bot create invite links in the group?
+  try {
+    const l = await call("createChatInviteLink", { chat_id: GROUP_CHAT, name: "selftest" });
+    await call("revokeChatInviteLink", { chat_id: GROUP_CHAT, invite_link: l.invite_link }).catch(() => {});
+    stats.invite_links = "ok";
+  } catch (e) {
+    stats.invite_links = "error: " + e.message;
+  }
+  save({ bot: me.username });
   const myVersion = fs.existsSync(path.join(__dirname, "version.txt")) ? fs.readFileSync(path.join(__dirname, "version.txt"), "utf8").trim() : null;
   let lastVersionCheck = Date.now();
   const ctx = { call, state, changed: () => { dirty = true; } };

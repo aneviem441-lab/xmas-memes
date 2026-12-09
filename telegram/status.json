@@ -1,7 +1,10 @@
 {
- "checked_at": "2026-12-07T09:41:54+00:00",
+ "checked_at": "2026-12-09T09:25:57+00:00",
  "chat": "@xmasmemessol",
  "bot": "@jozef_dh_claude_bot",
  "status_in_chat": "administrator",
- "can_pin": true
+ "can_pin": true,
+ "can_invite_users": true,
+ "members": 13,
+ "invite_links": "ok"
 }

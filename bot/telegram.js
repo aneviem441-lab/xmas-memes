@@ -2,7 +2,7 @@
 // Telegram calls this URL (webhook) for every update. The reply is returned in the
 // HTTP response as a Bot API method, so this function never needs the bot token.
 const CA = "6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump";
-const SITE = "https://aneviem441-lab.github.io/xmas-memes/";
+const SITE = "https://xmasmemes.xyz/";
 const PUMP = "https://pump.fun/coin/" + CA;
 const X = "https://x.com/SnowBullCoin";
 const GROUP = "xmasmemessol";

@@ -16,7 +16,7 @@ jobs:
           echo "A records: $A"
           case "$A" in *185.199.10*) ;; *) echo "DNS not ready"; exit 0;; esac
           git config user.name aneviem441-lab; git config user.email aneviem441-lab@users.noreply.github.com
-          git fetch origin domain-xmasmemes
+          git fetch origin domain-xmasmemes:refs/remotes/origin/domain-xmasmemes
           git merge --no-edit -X theirs origin/domain-xmasmemes
           git rm -q .github/workflows/domain-switch.yml
           echo "switched $(date -u +%FT%TZ) A=$A" > telegram/domain-status.txt

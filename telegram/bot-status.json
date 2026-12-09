@@ -1,10 +1,10 @@
 {
- "started_at": "2026-12-08T22:31:29.594Z",
+ "started_at": "2026-12-09T07:09:56.694Z",
  "updates": 0,
  "actions": {},
- "errors": 1,
- "last_error": "getUpdates: 502 Bad Gateway",
+ "errors": 59,
+ "last_error": "fetch failed",
  "bot": "jozef_dh_claude_bot",
- "finished_at": "2026-12-09T04:11:54.053Z",
- "saved_at": "2026-12-09T04:11:54.053Z"
+ "finished_at": "2026-12-09T12:50:26.516Z",
+ "saved_at": "2026-12-09T12:50:26.516Z"
 }

@@ -2,12 +2,12 @@
 
 Official public page for five Christmas-themed memecoins on Solana, launched on pump.fun.
 
-Live site: https://xmasmemes.xyz/
+Live site: https://xmasmemes.org/
 
 This page lists official names, tickers, mint addresses, and links to pump.fun, DexScreener, Solscan, and GeckoTerminal.
 
 Telegram: https://t.me/xmasmemessol  
 X: https://x.com/SnowBullCoin  
-Contact: hello@xmasmemes.xyz
+Contact: hello@xmasmemes.org
 
 DYOR, not financial advice.

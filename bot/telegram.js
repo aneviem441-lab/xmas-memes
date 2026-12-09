@@ -4,7 +4,7 @@
 const CA = "6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump";
 const SITE = "https://aneviem441-lab.github.io/xmas-memes/";
 const PUMP = "https://pump.fun/coin/" + CA;
-const X = "https://x.com/JHerak26523";
+const X = "https://x.com/SnowBullCoin";
 const GROUP = "xmasmemessol";
 const BOT = "jozef_dh_claude_bot";
 

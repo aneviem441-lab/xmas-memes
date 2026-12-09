@@ -58,6 +58,14 @@ def fill(text, mc):
     return "\n".join(l for l in text.split("\n") if "{MC}" not in l)
 
 
+SHARE_TEXT = "Snow Bull ($SNOWBULL) on Solana. Memes, gm and a bull made of snow. Join the herd:"
+BUTTONS = {"inline_keyboard": [[
+    {"text": "📢 Share the group", "url": "https://t.me/share/url?url=" + urllib.parse.quote("https://t.me/xmasmemessol") + "&text=" + urllib.parse.quote(SHARE_TEXT)},
+    {"text": "💊 pump.fun", "url": "https://pump.fun/coin/6kW1WqAYu35HHC2yEasW9MsTJiZM9UetqkGaWDpspump"},
+]]}
+INVITE_LINE = "\n\n👥 Bring a friend: type /invite for your personal link."
+
+
 def api(token, method, payload):
     data = json.dumps(payload).encode()
     req = urllib.request.Request(
@@ -166,9 +174,9 @@ def main():
             "is_anonymous": False,
         })
     elif post.get("photo"):
-        api(token, "sendPhoto", {"chat_id": chat, "photo": post["photo"], "caption": fill(post["text"], mc)})
+        api(token, "sendPhoto", {"chat_id": chat, "photo": post["photo"], "caption": fill(post["text"], mc) + INVITE_LINE, "reply_markup": BUTTONS})
     else:
-        api(token, "sendMessage", {"chat_id": chat, "text": fill(post["text"], mc)})
+        api(token, "sendMessage", {"chat_id": chat, "text": fill(post["text"], mc) + INVITE_LINE, "reply_markup": BUTTONS, "disable_web_page_preview": True})
 
     sent[day] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     json.dump(sent, open(SENT, "w"), indent=1, sort_keys=True)

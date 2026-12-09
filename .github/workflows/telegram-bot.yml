@@ -35,10 +35,10 @@ jobs:
       - name: Record bot status
         if: always()
         run: |
-          if [ -f telegram/bot-status.json ]; then
+          if [ -f telegram/bot-status.json ] || [ -f telegram/invites.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -f telegram/bot-status.json
-            git commit -m "Telegram bot: status" || true
+            git add -f telegram/bot-status.json telegram/invites.json 2>/dev/null || git add -f telegram/bot-status.json
+            git commit -m "Telegram bot: status and invites" || true
             git pull --rebase -q && git push || true
           fi

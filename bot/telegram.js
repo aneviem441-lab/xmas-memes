@@ -9,6 +9,9 @@ const GROUP = "xmasmemessol";
 const BOT = "jozef_dh_claude_bot";
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const SHARE_TEXT = "Snow Bull ($SNOWBULL) on Solana. Memes, gm and a bull made of snow. Join the herd:";
+const shareUrl = (link) => "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(SHARE_TEXT);
+const KB = (link) => ({ inline_keyboard: [[{ text: "📢 Share with friends", url: shareUrl(link || "https://t.me/" + GROUP) }, { text: "💊 pump.fun", url: PUMP }]] });
 
 async function marketCap() {
   try {
@@ -46,13 +49,13 @@ const TXT = {
   gn: () => pick(["gn ❄️", "gn, the snow bull keeps watch 🐂", "gn herd 🌙"]),
   hi: (n) => pick([`Hey ${n} ❄️🐂`, `Welcome to the herd, ${n} 🐂`, `Yo ${n}! CA and chart: /links`]),
   help: () =>
-    `🐂 I'm the Snow Bull bot. Try:\n\n/ca, contract address\n/buy, how to buy\n/price, live market cap\n/links, website, chart, X\n/rules, group rules`,
+    `🐂 I'm the Snow Bull bot. Try:\n\n/ca, contract address\n/buy, how to buy\n/price, live market cap\n/links, website, chart, X\n/invite, your personal invite link\n/top, who brought the most people\n/rules, group rules`,
   welcome: (n) =>
     pick([
       `❄️🐂 Welcome ${n}! Bears hibernate. Snow bulls don't.`,
       `🐂 ${n} joined the herd! Glad you're here.`,
       `❄️ Look who walked in from the blizzard: ${n}!`,
-    ]) + `\n\n📜 CA: ${CA}\n🌐 ${SITE}\n\nPost a meme, say gm, ask anything. Type /help`,
+    ]) + `\n\n📜 CA: ${CA}\n🌐 ${SITE}\n\nPost a meme, say gm, ask anything. Type /help\n👥 Bring friends with /invite, the top inviters get a shoutout every evening.`,
   priv: () =>
     `❄️🐂 Snow Bull ($SNOWBULL) on Solana\n\nJoin the herd: https://t.me/${GROUP}\nChart + how to buy: ${SITE}\nCA: ${CA}`,
 };
@@ -73,7 +76,7 @@ function route(text) {
   const cmd = t.match(/^\/([a-z_]+)(@[a-z0-9_]+)?/);
   if (cmd) {
     if (cmd[2] && cmd[2] !== "@" + BOT) return null;
-    return { start: "help", help: "help", ca: "ca", contract: "ca", buy: "buy", price: "price", chart: "price", mc: "price", links: "links", website: "links", rules: "rules" }[cmd[1]] || "help";
+    return { start: "help", help: "help", ca: "ca", contract: "ca", buy: "buy", price: "price", chart: "price", mc: "price", links: "links", website: "links", rules: "rules", invite: "invite", ref: "invite", referral: "invite", top: "top", leaderboard: "top" }[cmd[1]] || "help";
   }
   if (/^(gm|good ?morning)\b/.test(t)) return "gm";
   if (/^(gn|good ?night)\b/.test(t)) return "gn";
@@ -88,6 +91,39 @@ function route(text) {
   return null;
 }
 
+function displayName(u) {
+  return u.username ? "@" + u.username : (u.first_name || "fren");
+}
+
+// Leaderboard text from the shared state (joins credited to each inviter).
+function board(state, limit = 10) {
+  const rows = Object.entries(state.counts || {})
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit);
+  if (!rows.length) return "🏆 Invite leaderboard\n\nNobody on the board yet. Type /invite, share your link, and you're first. 🐂";
+  const medal = ["🥇", "🥈", "🥉"];
+  const lines = rows.map(([id, n], i) => `${medal[i] || i + 1 + "."} ${(state.names || {})[id] || "fren"}: ${n} ${n === 1 ? "friend" : "friends"}`);
+  return "🏆 Invite leaderboard\n\n" + lines.join("\n") + "\n\nGet your own link with /invite ❄️🐂";
+}
+
+// Credits a join that came through a personal invite link ("inv:<userId>").
+function creditJoin(cm, state) {
+  const was = cm.old_chat_member && cm.old_chat_member.status;
+  const now = cm.new_chat_member && cm.new_chat_member.status;
+  const user = cm.new_chat_member && cm.new_chat_member.user;
+  if (!user || user.is_bot || !["left", "kicked"].includes(was) || !["member", "restricted"].includes(now)) return false;
+  const name = (cm.invite_link && cm.invite_link.name) || "";
+  const mm = name.match(/^inv:(\d+)$/);
+  if (!mm || mm[1] === String(user.id)) return false;
+  state.joined = state.joined || {};
+  if (state.joined[user.id]) return false; // count each person once
+  state.joined[user.id] = mm[1];
+  state.counts = state.counts || {};
+  state.counts[mm[1]] = (state.counts[mm[1]] || 0) + 1;
+  return true;
+}
+
 function reply(chatId, msgId, text) {
   return {
     method: "sendMessage",
@@ -98,7 +134,14 @@ function reply(chatId, msgId, text) {
   };
 }
 
-async function handle(update) {
+async function handle(update, ctx = {}) {
+  const state = ctx.state || {};
+  if (update.chat_member) {
+    const cm = update.chat_member;
+    if ((cm.chat.username || "").toLowerCase() !== GROUP) return null;
+    if (creditJoin(cm, state) && ctx.changed) ctx.changed();
+    return null;
+  }
   const m = update.message || update.edited_message;
   if (!m || !m.chat) return null;
   const chat = m.chat;
@@ -113,7 +156,7 @@ async function handle(update) {
     const humans = m.new_chat_members.filter((u) => !u.is_bot);
     if (!humans.length) return null;
     const names = humans.map((u) => u.first_name || "fren").slice(0, 5).join(", ");
-    return { method: "sendMessage", chat_id: chat.id, text: TXT.welcome(names), link_preview_options: { is_disabled: true } };
+    return { method: "sendMessage", chat_id: chat.id, text: TXT.welcome(names), link_preview_options: { is_disabled: true }, reply_markup: KB() };
   }
 
   if (update.edited_message) return null;
@@ -137,6 +180,32 @@ async function handle(update) {
   // Plain chatter keywords only get an answer when it looks like a question or is aimed at the bot.
   const explicit = text.startsWith("/") || ["gm", "gn", "hi"].includes(key);
   if (!explicit && !toBot && !text.includes("?") && !["ca", "buy"].includes(key)) return null;
+
+  if (key === "top") return reply(chat.id, m.message_id, board(state));
+
+  if (key === "invite") {
+    const u = m.from;
+    if (!u || !ctx.call) return reply(chat.id, m.message_id, `👥 Share the group: https://t.me/${GROUP}`);
+    state.links = state.links || {};
+    state.names = state.names || {};
+    state.names[u.id] = displayName(u);
+    let link = state.links[u.id];
+    if (!link) {
+      try {
+        const r = await ctx.call("createChatInviteLink", { chat_id: chat.id, name: "inv:" + u.id });
+        link = r.invite_link;
+        state.links[u.id] = link;
+      } catch (e) {
+        link = "https://t.me/" + GROUP;
+      }
+    }
+    if (ctx.changed) ctx.changed();
+    const n = (state.counts || {})[u.id] || 0;
+    return {
+      ...reply(chat.id, m.message_id, `👥 ${displayName(u)}, your personal invite link:\n${link}\n\nEveryone who joins through it counts for you. So far: ${n}.\nThe top inviters get a shoutout here every evening. See the board: /top`),
+      reply_markup: KB(link),
+    };
+  }
 
   if (key === "price") {
     const s = await marketCap();
@@ -170,3 +239,5 @@ module.exports = async (req, res) => {
 };
 module.exports.handle = handle;
 module.exports.isSpam = isSpam;
+module.exports.board = board;
+module.exports.creditJoin = creditJoin;

@@ -111,6 +111,14 @@ def main():
                     mem = api(token, "getChatMember", {"chat_id": chat, "user_id": me["id"]})
                     st["status_in_chat"] = mem.get("status")
                     st["can_pin"] = mem.get("can_pin_messages", mem.get("status") == "creator")
+                    st["can_invite_users"] = mem.get("can_invite_users", mem.get("status") == "creator")
+                    st["members"] = api(token, "getChatMemberCount", {"chat_id": chat})
+                    try:
+                        link = api(token, "createChatInviteLink", {"chat_id": chat, "name": "selftest"})
+                        api(token, "revokeChatInviteLink", {"chat_id": chat, "invite_link": link["invite_link"]})
+                        st["invite_links"] = "ok"
+                    except SystemExit as e:
+                        st["invite_links"] = str(e).replace(token, "***")
                 except SystemExit as e:
                     st["chat_error"] = str(e).replace(token, "***")
             except SystemExit as e:

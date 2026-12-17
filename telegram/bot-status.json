@@ -1,9 +1,9 @@
 {
- "started_at": "2026-12-17T14:37:56.347Z",
+ "started_at": "2026-12-17T19:20:25.122Z",
  "updates": 0,
  "actions": {},
  "errors": 0,
- "last_error": "fetch failed",
+ "last_error": "getMe: 401 Unauthorized",
  "crashed": true,
- "saved_at": "2026-12-17T14:37:56.681Z"
+ "saved_at": "2026-12-17T19:20:28.807Z"
 }

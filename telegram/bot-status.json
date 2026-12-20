@@ -1,9 +1,11 @@
 {
- "started_at": "2026-12-19T20:52:37.916Z",
+ "started_at": "2026-12-19T23:39:56.746Z",
  "updates": 0,
  "actions": {},
- "errors": 0,
- "last_error": "getMe: 401 Unauthorized",
- "crashed": true,
- "saved_at": "2026-12-19T20:52:41.312Z"
+ "errors": 7,
+ "last_error": "fetch failed",
+ "invite_links": "error: createChatInviteLink: 400 Bad Request: FROZEN_METHOD_INVALID",
+ "bot": "jozef_dh_claude_bot",
+ "finished_at": "2026-12-20T05:20:00.879Z",
+ "saved_at": "2026-12-20T05:20:00.879Z"
 }

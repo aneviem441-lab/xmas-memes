@@ -1,11 +1,13 @@
 {
- "started_at": "2026-12-21T07:36:30.282Z",
- "updates": 2,
- "actions": {},
- "errors": 3,
- "last_error": "fetch failed",
+ "started_at": "2026-12-21T18:58:15.590Z",
+ "updates": 1,
+ "actions": {
+  "board": 1
+ },
+ "errors": 216,
+ "last_error": "getUpdates: 409 Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first",
  "invite_links": "ok",
  "bot": "xmas_memes_sol_bot",
- "finished_at": "2026-12-21T13:17:14.588Z",
- "saved_at": "2026-12-21T13:17:14.588Z"
+ "finished_at": "2026-12-22T00:38:21.368Z",
+ "saved_at": "2026-12-22T00:38:21.368Z"
 }

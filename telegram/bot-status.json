@@ -1,11 +1,9 @@
 {
- "started_at": "2026-12-22T18:50:08.758Z",
+ "started_at": "2026-12-22T23:39:09.818Z",
  "updates": 0,
  "actions": {},
  "errors": 0,
- "last_error": null,
- "bot": "xmas_memes_sol_bot",
- "stopped": "a webhook is set on this bot, not touching it",
- "webhook_host": "ton-superapp.nm-jozefherak1.workers.dev",
- "saved_at": "2026-12-22T18:50:09.612Z"
+ "last_error": "fetch failed",
+ "crashed": true,
+ "saved_at": "2026-12-22T23:39:10.654Z"
 }

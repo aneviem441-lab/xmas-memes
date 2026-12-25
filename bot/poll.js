@@ -29,24 +29,44 @@ async function eveningBoard() {
   dirty = true;
   const text = total > 0
     ? board(state, 5).replace("🏆 Invite leaderboard", "🏆 Tonight's top inviters. Thank you for growing the herd!")
-    : "👥 Help the herd grow: type /invite to get your personal link. Every friend who joins counts for you, and the top inviters get a shoutout here every evening. ❄️🐂";
+    : "👥 Help the herd grow: type /invite to get your personal invite link. Every friend who joins counts for you, and the top inviters get a shoutout here every evening. ❄️🐂";
   await call("sendMessage", { chat_id: GROUP_CHAT, text, link_preview_options: { is_disabled: true } });
   stats.actions.board = (stats.actions.board || 0) + 1;
 }
 
 async function remoteVersion() {
-  try { const r = await fetch(VERSION_URL + "?t=" + Date.now()); return r.ok ? (await r.text()).trim() : null; } catch { return null; }
+  try { const r = await fetch(VERSION_URL + "?t=" + Date.now(), { signal: AbortSignal.timeout(15000) }); return r.ok ? (await r.text()).trim() : null; } catch { return null; }
 }
 
 const stats = { started_at: new Date().toISOString(), updates: 0, actions: {}, errors: 0, last_error: null };
 
-async function call(method, body) {
-  const r = await fetch(API + method, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) });
+const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS || 30000);
+const FETCH_RETRIES = Number(process.env.FETCH_RETRIES || 6);
+
+async function call(method, body, attempt = 0) {
+  let r;
+  try {
+    r = await fetch(API + method, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body || {}),
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+  } catch (e) {
+    // network-level failure (no response at all): transient, retry with backoff
+    if (attempt < FETCH_RETRIES) {
+      const wait = Math.min(5000 * (attempt + 1), 30000);
+      console.log(`retry ${method} in ${wait}ms (${e.message})`);
+      await new Promise((r2) => setTimeout(r2, wait));
+      return call(method, body, attempt + 1);
+    }
+    throw e;
+  }
   const j = await r.json().catch(() => ({ ok: false, description: "bad json" }));
   if (!j.ok) {
     const e = new Error(`${method}: ${j.error_code || r.status} ${j.description || ""}`);
     e.code = j.error_code || r.status;
-    throw e;
+    throw e; // API-level error: not transient, do not retry here
   }
   return j.result;
 }
@@ -57,8 +77,18 @@ function save(extra) {
 
 (async () => {
   if (!TOKEN) throw new Error("TELEGRAM_BOT_TOKEN missing");
-  const me = await call("getMe");
-  const wh = await call("getWebhookInfo");
+  let me, wh;
+  for (let attempt = 0; attempt < FETCH_RETRIES; attempt++) {
+    try {
+      me = await call("getMe");
+      wh = await call("getWebhookInfo");
+      break;
+    } catch (e) {
+      console.log("startup failed:", e.message);
+      await new Promise((r2) => setTimeout(r2, Math.min(10000 * (attempt + 1), 60000)));
+    }
+  }
+  if (!me) throw new Error("Telegram API unreachable after retries");
   if (wh.url) {
     save({ bot: me.username, stopped: "a webhook is set on this bot, not touching it", webhook_host: new URL(wh.url).host });
     console.log("Webhook is set, polling would fail. Exiting.");

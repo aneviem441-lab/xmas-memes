@@ -1,27 +1,39 @@
 ---
-name: telegram-crypto-community-growth
-description: Grow an owner's own Telegram crypto community (TON / pump.fun / Mini Apps) with directory listings, organic posts, invite-link referrals and member tracking, without spam.
+name: telegram-community-growth
+description: Grow the owner's own Telegram group or channel organically with free directory listings, platform-specific posts, member-count tracking and a safe daily engagement post in GitHub Actions, without spam.
 ---
 
-# Telegram crypto community growth
+# Telegram community growth
 
-Saved inside this project because global skills cannot be written from here. Copy it into a skills folder if you want it reusable.
+Reusable playbook for growing a Telegram community the owner controls. Replace the placeholders `@your_group` and `YOUR_CHAT_ID` with the target chat.
 
 ## Inputs
-- Group username and chat id, current member count (Bot API getChatMemberCount).
-- Bot role in the group (member vs admin). Invite links and chat_member updates need an admin bot with "Invite users via link".
-- Whether the bot has a webhook. Never call getUpdates or change the webhook of a live bot; use a separate bot for referral polling.
+- Group username and chat id; current member count (`getChatMemberCount`).
+- Which bot can post there, and whether that bot has a webhook. Never change a live bot's webhook; sending messages does not need polling.
+- Existing scheduled posts to the same chat (other workflows, worker crons), so new posts do not double up.
 
 ## Steps
-1. Baseline: record member count (scripts/track_growth.py snapshot --source baseline).
-2. Directories: list real catalogs, open each submit page, note free / login / payment / captcha / minimum members. Submit only free public forms for the owner's own group. Record the rest with prepared text (directories.md).
-3. Content: write platform-specific posts with one CTA link (posts/growth-posts.md). English for global crypto audiences, local language for local groups. No price promises, no fake giveaways.
-4. Referral: personal named invite links per member, attribute joins from chat_member updates, qualify only after the new member stays 24h, leaderboard with status tiers only (referral/referral_tracker.py). Never promise tokens, whitelist or payouts that are not funded.
-5. Own group: at most one useful invite post, verified by URL (scripts/post_own_group.py).
-6. Measure: snapshot member count after each channel goes live and compare.
+1. **Baseline.** Record the member count with date.
+2. **Directories.** Open each directory's submit page and note: free or paid, login, captcha, minimum members. Submit only free public forms without captcha for the owner's own group, and only with the owner's authorization. Record login/captcha ones with the exact URL and text for a manual step. Never create accounts or bypass captchas. Never pay without the owner's decision.
+3. **Content.** Write platform-specific posts with one CTA link: X posts, short video scripts, Reddit posts only for subreddits whose rules allow self-promotion, and a few reply templates for manual use when genuinely relevant.
+4. **Automation.** Use GitHub Actions, not agent routines:
+   - daily member-count snapshot committed to a CSV,
+   - at most one useful post per day in the owner's own chat, from a rotating queue,
+   - skip days when another scheduler already posts there,
+   - duplicate guard (state file with posted dates and used queue ids), retries with backoff, concurrency group,
+   - secrets only as repository secrets.
+5. **Own channels.** One cross-promo post in the owner's own channel if the bot is an admin there.
+6. **Measure.** Compare member counts before and after each channel goes live.
 
 ## Hard limits
-- No spam into unrelated Telegram groups, raid or shill chats. No mass DMs.
-- No paid listings without the owner's decision.
-- No scheduled routines unless the owner asks.
-- Do not disturb a live bot's webhook or behavior.
+- No posting in other people's groups, raid or shill chats. No mass DMs.
+- No automated replies or comments on other people's posts.
+- No bought or fake members. No paid listings without the owner's decision.
+- No promises of money, tokens, airdrops, whitelist spots or profit.
+- Do not disturb a live bot's webhook.
+
+## Files in a typical kit
+- `directories.md`: directory status and listing texts.
+- `posts/growth-posts.md`: post series.
+- `automation/daily.py`, `automation/queue.json`: daily snapshot and engagement post.
+- `.github/workflows/tg-growth-daily.yml`: schedule.

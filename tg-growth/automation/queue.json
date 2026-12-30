@@ -1,0 +1,61 @@
+{
+ "_comment": "Rotating queue of English engagement posts for the owner's own group. One post per eligible day (Tue/Thu/Sat/Sun). No price, profit, reward or airdrop promises. The invite-program announcement is intentionally not included.",
+ "posts": [
+  {
+   "id": "q01",
+   "text": "🛠 Builder check-in\n\nWhat are you building or testing this week? A Mini App, a bot, a token page, anything.\n\nDrop one line below: what it is + what you're stuck on. Someone here has probably solved it."
+  },
+  {
+   "id": "q02",
+   "text": "🔎 Quick safety habit before buying any new token:\n\n1. Check who can mint more tokens or change the contract.\n2. Check liquidity and whether it is locked.\n3. Check if the top wallets hold most of the supply.\n\nWhich of these do you check first? Reply below."
+  },
+  {
+   "id": "q03",
+   "text": "⚡ Swap tip\n\nBefore you confirm a swap, look at the quote, the price impact and the network fee. Small pools move a lot on bigger trades, so splitting a large swap can help.\n\nSwap TON / USDT inside Telegram: https://t.me/xmas_memes_sol_bot\n\nWhat trips you up most when swapping?"
+  },
+  {
+   "id": "q04",
+   "text": "📱 Mini App devs: question of the day\n\nWhat is harder for you right now?\nA) Wallet connect\nB) Payments\nC) Getting the first users\nD) Passing review / moderation\n\nReply with a letter and a sentence why."
+  },
+  {
+   "id": "q05",
+   "text": "👋 New here?\n\nSay hi and tell us what brought you: TON, meme coins, trading, or building Mini Apps.\n\nIntroduce yourself in one line 👇"
+  },
+  {
+   "id": "q06",
+   "text": "🧩 Dev snippet\n\nA Telegram Mini App can read the user's theme and language from Telegram.WebApp, so your UI can match the user's Telegram theme automatically.\n\nDocs: https://core.telegram.org/bots/webapps\n\nWhat Mini App trick do you wish you knew earlier?"
+  },
+  {
+   "id": "q07",
+   "text": "🗳 Community question\n\nWhich topic should we talk about more here?\n• TON ecosystem news\n• Meme coin launches\n• Mini App development\n• Wallet and swap safety\n\nReply with your pick."
+  },
+  {
+   "id": "q08",
+   "text": "🔐 Security reminder\n\nNo admin will ever DM you first asking for your seed phrase, private key or login code. If someone does, it's a scam. Block and report.\n\nHave you seen a new scam pattern lately? Share it so others can spot it."
+  },
+  {
+   "id": "q09",
+   "text": "📊 TON Portfolio tip\n\nYou can see your TON and jetton balances, recent transactions and swap from one place: https://tonportfolio.app\n\nWhich feature would you like next? Tell us below."
+  },
+  {
+   "id": "q10",
+   "text": "🌍 Languages\n\nThis group chats in English, Russian and Slovak. Ask your question in whichever is easiest for you.\n\nWhere are you joining from?"
+  },
+  {
+   "id": "q11",
+   "text": "🧪 Feedback wanted\n\nIf you tried our swap Mini App, what felt confusing or slow? Honest feedback helps us fix it.\n\nOpen it here: https://t.me/xmas_memes_sol_bot"
+  },
+  {
+   "id": "q12",
+   "text": "💡 Idea corner\n\nIf you could add one tool to Telegram for crypto users, what would it be?\n\nBest ideas get discussed here with the builders."
+  },
+  {
+   "id": "q13",
+   "text": "📚 Learning thread\n\nShare one resource that helped you understand TON or Telegram Mini Apps: docs, video, repo, anything.\n\nDrop your link and one sentence on why it's good."
+  },
+  {
+   "id": "q14",
+   "text": "🤝 Share the group\n\nKnow a builder or trader who would enjoy this chat? Send them the link: https://t.me/xmasmemessol\n\nThanks to everyone who keeps the conversation going."
+  }
+ ]
+}

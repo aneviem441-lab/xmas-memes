@@ -1,0 +1,66 @@
+name: Telegram growth daily
+
+# Daily member-count snapshot for @xmasmemessol, plus at most ONE English
+# engagement post per day in that group on Tue/Thu/Sat/Sun.
+# Mon/Wed/Fri are left to the ton-superapp weekly community cron (11:00 Bratislava).
+# The second daily run is a backup if GitHub delays the first; state.json
+# guarantees a date is posted at most once.
+
+on:
+  schedule:
+    - cron: "17 15 * * *"   # 16:17 Europe/Bratislava (CET, UTC+1)
+    - cron: "47 16 * * *"   # 17:47 Europe/Bratislava backup
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = show only, send = real run, count = member count only"
+        type: choice
+        options: [dry, send, count]
+        default: dry
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tg-growth-daily
+  cancel-in-progress: false
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run growth job (with retries)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          mode="${{ github.event.inputs.mode || 'send' }}"
+          args="--send"
+          [ "$mode" = "dry" ] && args=""
+          [ "$mode" = "count" ] && args="--send --no-post"
+          for i in 1 2 3; do
+            if python3 tg-growth/automation/daily.py $args; then exit 0; fi
+            echo "run attempt $i failed"
+            sleep $((i * 30))
+          done
+          exit 1
+
+      - name: Save snapshot and post state
+        if: ${{ (github.event.inputs.mode || 'send') != 'dry' }}
+        run: |
+          git add tg-growth/automation/members.csv tg-growth/automation/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to record"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Telegram growth: daily snapshot"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "could not push growth state"
+          exit 1

@@ -16,7 +16,7 @@ Why not Mon/Wed/Fri: the ton-superapp worker posts its weekly community post (Mo
 Guards:
 - Posts only to @xmasmemessol; the chat id and username are checked before sending.
 - `state.json` stores each posted date and queue id, so a day is never posted twice and the backup run does nothing if the first succeeded.
-- Telegram calls retry with backoff and honour `retry_after`; the job retries up to 3 times; the state push retries up to 5 times.
+- Read-only Telegram calls retry with backoff and honour `retry_after`. `sendMessage` retries only on HTTP 429. The date is claimed and locked on `main` before posting; the state push retries up to 5 times.
 - Token only from the repo secret `TELEGRAM_BOT_TOKEN`.
 - Manual run: Actions, "Telegram growth daily", mode dry / send / count.
 

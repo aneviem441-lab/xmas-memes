@@ -1,0 +1,114 @@
+name: Telegram growth daily
+
+# Daily member-count snapshot for @xmasmemessol, plus at most ONE English
+# engagement post per day in that group on Tue/Thu/Sat/Sun.
+# Mon/Wed/Fri are left to the ton-superapp weekly community cron (11:00 Bratislava).
+# The second daily run is a backup if GitHub delays the first.
+# state.json is claimed and marked in-flight on main before sendMessage, so a
+# retry or backup run cannot double-post.
+
+on:
+  schedule:
+    - cron: "17 15 * * *"   # 16:17 Europe/Bratislava (CET, UTC+1)
+    - cron: "47 16 * * *"   # 17:47 Europe/Bratislava backup
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = show only, send = real run, count = member count only"
+        type: choice
+        options: [dry, send, count]
+        default: dry
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tg-growth-daily
+  cancel-in-progress: false
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record members and claim today's post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          mode="${{ github.event.inputs.mode || 'send' }}"
+          if [ "$mode" = "dry" ]; then
+            python3 tg-growth/automation/daily.py
+            exit 0
+          fi
+          if [ "$mode" = "count" ]; then
+            python3 tg-growth/automation/daily.py --send --no-post
+            exit 0
+          fi
+          for i in 1 2 3; do
+            if python3 tg-growth/automation/daily.py --send --claim; then exit 0; fi
+            echo "claim attempt $i failed"
+            sleep $((i * 30))
+          done
+          exit 1
+
+      - name: Save claim and snapshot
+        if: ${{ (github.event.inputs.mode || 'send') != 'dry' }}
+        run: |
+          git add tg-growth/automation/members.csv tg-growth/automation/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to record"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Telegram growth: daily snapshot"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "could not push growth claim"
+          exit 1
+
+      - name: Mark send in-flight
+        if: ${{ (github.event.inputs.mode || 'send') == 'send' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 tg-growth/automation/daily.py --send --arm
+
+      - name: Save in-flight send lock
+        if: ${{ (github.event.inputs.mode || 'send') == 'send' }}
+        run: |
+          git add tg-growth/automation/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no send lock to record"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Telegram growth: lock today's post"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "could not push send lock; refusing to post"
+          exit 1
+
+      - name: Deliver claimed post
+        if: ${{ (github.event.inputs.mode || 'send') == 'send' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 tg-growth/automation/daily.py --send --deliver
+
+      - name: Save post result
+        if: ${{ always() && (github.event.inputs.mode || 'send') == 'send' }}
+        run: |
+          git add tg-growth/automation/members.csv tg-growth/automation/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to record"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Telegram growth: daily snapshot"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "could not push growth state"
+          exit 1
